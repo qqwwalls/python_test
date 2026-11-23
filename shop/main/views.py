@@ -27,7 +27,12 @@ def create_card(request):
     return render(request, "main/create_card.html", {"form": form})
 
 
+@require_http_methods(["GET", "HEAD"])
 def home(request):
+    try:
+        previous_visits = max(0, int(request.COOKIES.get("visits", "0")))
+    except ValueError:
+        previous_visits = 0
     technologies = [
         {
             'title': 'Python',
@@ -54,7 +59,16 @@ def home(request):
             'theme': 'image-flask',
         },
     ]
-    return render(request, 'main/index.html', {'technologies': technologies})
+    response = render(request, 'main/index.html', {
+        'technologies': technologies,
+        'previous_visits': previous_visits,
+    })
+    if request.method == "GET":
+        response.set_cookie(
+            "visits", previous_visits + 1, max_age=365 * 24 * 60 * 60,
+            httponly=True, samesite="Lax", secure=request.is_secure(),
+        )
+    return response
 
 
 def about(request):

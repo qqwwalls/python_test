@@ -9,5 +9,6 @@ __pycache__/
 !.env.example
 shop/staticfiles/
 shop/media/
+shop/logs/
 personal_cv/staticfiles/
 personal_cv/db.sqlite3

@@ -8,6 +8,13 @@
         <div class="container">
             <h1 id="welcome-title">Python Web Lab</h1>
             <p class="lead text-secondary">Від перших рядків коду до власного вебсайту.</p>
+            <p class="mb-3" role="status">
+                {% if previous_visits %}
+                Кількість ваших попередніх відвідувань: <strong>{{ previous_visits }}</strong>
+                {% else %}
+                Вітаємо! Це ваш перший візит
+                {% endif %}
+            </p>
             <a class="btn btn-primary" href="#technologies">Обрати технологію</a>
         </div>
     </section>
