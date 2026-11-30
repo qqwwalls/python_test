@@ -12,3 +12,4 @@ shop/media/
 shop/logs/
 personal_cv/staticfiles/
 personal_cv/db.sqlite3
+my_project/db.sqlite3
