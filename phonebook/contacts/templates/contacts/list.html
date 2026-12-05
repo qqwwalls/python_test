@@ -1,0 +1,18 @@
+{% extends 'contacts/layout.html' %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">Особиста адресна книга</p><h1>Мої контакти</h1><p>Усього контактів: {{ total }}</p></div></section>
+<form method="get" class="search" role="search"><label for="search">Пошук за ім’ям або прізвищем</label><div><input id="search" type="search" name="q" value="{{ query }}" placeholder="Наприклад, Олена"><button type="submit">Знайти</button>{% if query %}<a href="{% url 'contacts:list' %}">Скинути</a>{% endif %}</div></form>
+{% if query %}<p class="search-result">Результати пошуку «{{ query }}»: {{ contacts|length }}</p>{% endif %}
+<div class="contacts">
+    {% for contact in contacts %}
+    <article class="contact">
+        <div class="contact-header"><span class="avatar" aria-hidden="true">{{ contact.first_name|first }}{{ contact.last_name|first }}</span><h2>{{ contact.first_name }} {{ contact.last_name }}</h2></div>
+        <dl><div><dt>Телефон</dt><dd><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div></dl>
+        {% if contact.notes %}<p class="notes">{{ contact.notes }}</p>{% endif %}
+        <div class="actions"><a href="{% url 'contacts:update' contact.pk %}">Редагувати</a><a class="danger-link" href="{% url 'contacts:delete' contact.pk %}">Видалити</a></div>
+    </article>
+    {% empty %}
+    <section class="empty"><h2>{% if query %}Контактів не знайдено{% else %}Поки що тут порожньо{% endif %}</h2><p>{% if query %}Спробуйте інше ім’я або прізвище.{% else %}Додайте перший контакт до своєї телефонної книги.{% endif %}</p><a href="{% url 'contacts:create' %}">Додати контакт</a></section>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'contacts/layout.html' %}
+{% block title %}Видалення контакту{% endblock %}
+{% block content %}
+<section class="form-page"><a href="{% url 'contacts:list' %}">Усі контакти</a><h1>Видалити контакт?</h1><div class="panel"><h2>{{ contact }}</h2><p>{{ contact.phone }} · {{ contact.email }}</p><p class="delete-note">Після підтвердження контакт буде видалено з телефонної книги.</p><form method="post">{% csrf_token %}<div class="actions"><button class="danger" type="submit">Підтвердити видалення</button><a href="{% url 'contacts:list' %}">Скасувати</a></div></form></div></section>
+{% endblock %}

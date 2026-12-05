@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Телефонна книга{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'contacts/style.css' %}">
+</head>
+<body>
+<header><div class="container header-inner"><a class="brand" href="{% url 'contacts:list' %}">Телефонна книга<span>Ваші контакти в одному місці</span></a><a class="button" href="{% url 'contacts:create' %}">Додати контакт</a></div></header>
+<main class="container">
+    {% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="container">Django · Контакти зберігаються у базі даних SQLite</footer>
+</body>
+</html>

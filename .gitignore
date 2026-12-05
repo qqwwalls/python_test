@@ -17,3 +17,5 @@ city_site/db.sqlite3
 city_site/staticfiles/
 forms_site/db.sqlite3
 forms_site/staticfiles/
+phonebook/db.sqlite3
+phonebook/staticfiles/
