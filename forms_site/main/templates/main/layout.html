@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Вебформи{% endblock %} · Домашнє завдання</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="container header-inner">
+        <a class="brand" href="{% url 'main:index' %}">Вебформи<span>Django · Домашнє завдання 20.5</span></a>
+        <nav aria-label="Головне меню">
+            <a href="{% url 'main:login' %}"{% if active == 'login' %} aria-current="page"{% endif %}>Вхід</a>
+            <a href="{% url 'main:numbers' %}"{% if active == 'numbers' %} aria-current="page"{% endif %}>Три числа</a>
+            <a href="{% url 'main:registration' %}"{% if active == 'registration' %} aria-current="page"{% endif %}>Реєстрація</a>
+            <a href="{% url 'main:programmer_day' %}"{% if active == 'programmer_day' %} aria-current="page"{% endif %}>День програміста</a>
+        </nav>
+    </div>
+</header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer class="container">Фреймворки · Частина 5 · Обробка форм на сервері</footer>
+</body>
+</html>

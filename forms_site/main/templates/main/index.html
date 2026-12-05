@@ -1,0 +1,10 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<section class="intro"><p class="eyebrow">Домашнє завдання</p><h1>Чотири форми.<br>Чотири прості дії.</h1><p>Вхід, обчислення, реєстрація та календар — оберіть потрібний розділ.</p></section>
+<div class="cards">
+    <a class="card" href="{% url 'main:login' %}"><span>Доступ до сайту</span><h2>Вхід</h2><p>Перевірка логіна й пароля для адміністратора та користувача.</p></a>
+    <a class="card" href="{% url 'main:numbers' %}"><span>Обчислення</span><h2>Три числа</h2><p>Мінімум, максимум та середнє арифметичне.</p></a>
+    <a class="card" href="{% url 'main:registration' %}"><span>Інтернет-магазин</span><h2>Реєстрація</h2><p>Анкета покупця з адресою доставки та підпискою на новини.</p></a>
+    <a class="card" href="{% url 'main:programmer_day' %}"><span>Календар</span><h2>День програміста</h2><p>Дата й день тижня для будь-якого року від 1 до 9999.</p></a>
+</div>
+{% endblock %}
