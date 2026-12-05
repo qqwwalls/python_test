@@ -1,0 +1,5 @@
+{% extends 'city/layout.html' %}
+{% block title %}Сторінку не знайдено{% endblock %}
+{% block content %}
+<section class="page-heading not-found"><p class="eyebrow">Помилка 404</p><h1>Тут ще немає історії.</h1><p>Сторінку не знайдено. Почніть знайомство з Одесою з головної.</p><a class="button" href="{% url 'city:home' %}">На головну</a></section>
+{% endblock %}

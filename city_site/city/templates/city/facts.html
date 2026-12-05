@@ -1,0 +1,11 @@
+{% extends 'city/layout.html' %}
+{% block title %}Факти про місто{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">Одеса ближче</p><h1>Факти про місто</h1><p>Кілька деталей, з яких починається знайомство з Одесою.</p></div>
+<div class="two-column facts-grid">
+    {% for fact in facts %}
+    <article class="panel"><div class="fact-value">{{ fact.value }}</div><h2>{{ fact.title }}</h2><p>{{ fact.text }}</p></article>
+    {% endfor %}
+</div>
+<p class="source-note">Джерело: <a href="{{ source }}">Історичний центр Одеси — ЮНЕСКО</a>.</p>
+{% endblock %}

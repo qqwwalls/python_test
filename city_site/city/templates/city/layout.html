@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Знайомтеся з Одесою: історія, люди, новини та корисні контакти міста.">
+    <title>{% block title %}Одеса{% endblock %} · Місто біля моря</title>
+    <link rel="stylesheet" href="{% static 'city/style.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#content">До вмісту</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'city:home' %}" aria-label="Одеса — головна">
+                <span class="brand-symbol" aria-hidden="true">⚓</span>
+                <span>одеса<span class="brand-caption">місто біля моря</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Головна навігація">
+                {% for item in navigation %}
+                <a href="{% url item.url %}"{% if section == item.section %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+    <main id="content" class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div><strong>Одеса.</strong> Історії, що залишаються з нами.</div>
+            <div>Навчальний сайт · Неофіційний міський довідник</div>
+            <a href="{% url 'city:contacts' %}">Корисні телефони</a>
+        </div>
+    </footer>
+</body>
+</html>

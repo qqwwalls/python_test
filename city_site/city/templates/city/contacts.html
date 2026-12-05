@@ -1,0 +1,11 @@
+{% extends 'city/layout.html' %}
+{% block title %}Контактні телефони{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">Корисне поруч</p><h1>Контактні телефони</h1><p>Міські та екстрені служби. Натисніть на номер, щоб зателефонувати.</p></div>
+<div class="contacts-list">
+    {% for contact in contacts %}
+    <article class="contact-row"><a class="phone" href="tel:{{ contact.phone }}">{{ contact.number }}</a><div><h2>{{ contact.name }}</h2><p>{{ contact.text }}</p></div></article>
+    {% endfor %}
+</div>
+<p class="source-note">Джерела: <a href="https://omr.gov.ua/Files/2025/SOC_ZAHIST/dovidnuk_VPO_24_04_2025.pdf">довідник Одеської міської ради</a>, <a href="https://mvs.gov.ua/mvs-specprojekti/sluzba-112-usi-ekstreni-sluzbi-za-jedinim-nomerom">служба 112 — МВС</a>.</p>
+{% endblock %}

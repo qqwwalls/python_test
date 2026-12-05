@@ -13,3 +13,5 @@ shop/logs/
 personal_cv/staticfiles/
 personal_cv/db.sqlite3
 my_project/db.sqlite3
+city_site/db.sqlite3
+city_site/staticfiles/

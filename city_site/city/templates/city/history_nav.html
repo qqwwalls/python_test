@@ -1,0 +1,5 @@
+<nav class="history-nav" aria-label="Розділи історії">
+    <a href="{% url 'city:history' %}"{% if history_page == 'overview' %} aria-current="page"{% endif %}>Історія міста</a>
+    <a href="{% url 'city:people' %}"{% if history_page == 'people' %} aria-current="page"{% endif %}>Відомі люди</a>
+    <a href="{% url 'city:photos' %}"{% if history_page == 'photos' %} aria-current="page"{% endif %}>Історичні фотографії</a>
+</nav>

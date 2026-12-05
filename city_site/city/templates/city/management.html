@@ -1,0 +1,11 @@
+{% extends 'city/layout.html' %}
+{% block title %}Керівництво міста{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">Міське управління</p><h1>Керівництво міста</h1><p>Довідкова інформація за офіційним повідомленням від 16 жовтня 2025 року.</p></div>
+<div class="two-column">
+    {% for manager in managers %}
+    <article class="panel"><p class="eyebrow">{{ manager.role }}</p><h2>{{ manager.name }}</h2><p>{{ manager.text }}</p><a class="text-link" href="{{ manager.source }}">Офіційне повідомлення</a></article>
+    {% endfor %}
+</div>
+<aside class="note">Актуальні посади та порядок звернень перевіряйте на <a href="https://omr.gov.ua/">офіційному сайті міста</a>.</aside>
+{% endblock %}

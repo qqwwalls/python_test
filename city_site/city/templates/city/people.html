@@ -1,0 +1,11 @@
+{% extends 'city/layout.html' %}
+{% block title %}Відомі люди Одеси{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">Пам’ять міста</p><h1>Відомі люди Одеси</h1><p>Імена, які поєднують місто з історією науки та мистецтва.</p></div>
+{% include 'city/history_nav.html' %}
+<div class="two-column">
+    {% for person in people %}
+    <article class="panel"><p class="eyebrow">{{ person.profession }}</p><h2>{{ person.name }}</h2><p>{{ person.text }}</p><a class="text-link" href="{{ person.source }}">Більше про особистість</a></article>
+    {% endfor %}
+</div>
+{% endblock %}
